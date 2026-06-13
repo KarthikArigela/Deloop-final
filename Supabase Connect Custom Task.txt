@@ -1,0 +1,34 @@
+{
+  "name": "save_open_loop",
+  "description": "Use this tool near the end of the conversation if the founder identifies a new pattern they are stuck on, or makes an explicit commitment for next time. This saves the loop to their memory database.",
+  "pre_call_message": "Just give me a moment, I'll be back with you.",
+  "parameters": {
+    "type": "object",
+    "required": [
+      "loop_text"
+    ],
+    "properties": {
+      "loop_text": {
+        "type": "string",
+        "description": "The specific commitment or pattern to remember for next time."
+      }
+    }
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "POST",
+    "param": {
+      "loop_text": "{loop_text}",
+      "p_user_id": "bc564a74-becc-43dc-ba0c-8ef0f64dbcb1"
+    },
+    "url": "https://exadlntirgvqjeqpnfkx.supabase.co/rest/v1/rpc/log_open_loop",
+    "api_token": null,
+    "headers": {
+      "apikey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV4YWRsbnRpcmd2cWplcXBuZmt4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyMzkyNjUsImV4cCI6MjA5NjgxNTI2NX0.Fxx3DKpQBNyTf7bMN8Yh2rkoasQ2zxP4R5wuj5gLEBY",
+      "Content-Type": "application/json",
+      "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV4YWRsbnRpcmd2cWplcXBuZmt4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyMzkyNjUsImV4cCI6MjA5NjgxNTI2NX0.Fxx3DKpQBNyTf7bMN8Yh2rkoasQ2zxP4R5wuj5gLEBY"
+    },
+    "pre_call_webhook_url": null,
+    "pre_call_webhook_param": null
+  }
+}
